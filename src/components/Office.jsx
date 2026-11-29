@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
+const API = 'http://localhost:8082/api/office';
+
 function Office() {
   const [offName, setOffName] = useState('');
   const [offNumber, setOffNumber] = useState(0);
@@ -12,43 +14,63 @@ function Office() {
   }, []);
 
   async function getOffices() {
-    const response = await axios.get('http://localhost:8082/api/office/all');
-    setOffices(response.data);
-  }
-
-  async function searchOffices() {
-    const response = await axios.get('http://localhost:8082/api/office/search', {
-      params: { keyword: search },
-    });
+    const response = await axios.get(API);
     setOffices(response.data);
   }
 
   async function saveOffice() {
-    const response = await axios.post('http://localhost:8082/api/office/save', {
-      name: offName,
-      officeNumber: offNumber,
-    });
+    try {
+      const response = await axios.post(API + '/save', {
+        name: offName,
+        officeNumber: offNumber,
+      });
 
-    if (response.status === 200) {
-      alert('the office is saved successfuly');
-      getOffices();
-    } else {
-      alert('Something happened');
-    }
-  }
-
-  async function deleteOffice(officeNumber) {
-    if (window.confirm('Delete office ' + officeNumber + '?')) {
-      const response = await axios.delete('http://localhost:8082/api/office/' + officeNumber);
-
-      if (response.status === 200) {
-        alert('the office is deleted successfuly');
-        searchOffices();
+      if (response.status === 201) {
+        alert('the office is saved successfuly');
+        getOffices();
+      } else {
+        alert('Something happened');
+      }
+    } catch (error) {
+      if (error.response && error.response.status === 409) {
+        alert('This office number already exists');
+      } else if (error.response && error.response.status === 400) {
+        alert('Enter a name and a number greater than 0');
       } else {
         alert('Something happened');
       }
     }
   }
+
+  async function deleteOffice(officeNumber) {
+    if (window.confirm('Delete office ' + officeNumber + '?')) {
+      try {
+        const response = await axios.delete(API + '/' + officeNumber);
+
+        if (response.status === 200) {
+          alert('the office is deleted successfuly');
+          getOffices();
+        } else {
+          alert('Something happened');
+        }
+      } catch (error) {
+        if (error.response && error.response.status === 409) {
+          alert('This office is assigned to a doctor, it cannot be deleted');
+        } else if (error.response && error.response.status === 404) {
+          alert('Office not found');
+          getOffices();
+        } else {
+          alert('Something happened');
+        }
+      }
+    }
+  }
+
+  const shownOffices = offices.filter(
+    (office) =>
+      office.name.toLowerCase().includes(search.toLowerCase()) ||
+      String(office.officeNumber).includes(search)
+  );
 
   return (
     <div className="container">
@@ -76,7 +98,6 @@ function Office() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <button onClick={searchOffices}>Search</button>
       </div>
 
       <table>
@@ -88,12 +109,12 @@ function Office() {
           </tr>
         </thead>
         <tbody>
-          {offices.length === 0 ? (
+          {shownOffices.length === 0 ? (
             <tr>
               <td colSpan="3">No offices found</td>
             </tr>
           ) : (
-            offices.map((office) => (
+            shownOffices.map((office) => (
               <tr key={office.id}>
                 <td>{office.name}</td>
                 <td>{office.officeNumber}</td>

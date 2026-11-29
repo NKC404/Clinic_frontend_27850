@@ -1,16 +1,45 @@
-# React + Vite
+# Clinic_frontend_27850
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React (Vite) frontend for the Clinic Spring Boot API. It has one page, **Offices**, to list, add,
+search and delete offices.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20.19 or newer (`node -v`)
+- npm (`npm -v`)
+- The Clinic backend must be running. The API address is the `API` line at the top of
+  `src/components/Office.jsx`, it must match the backend port.
 
-## React Compiler
+## Run
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From the frontend folder (the one that contains `vite.config.js`):
 
-## Expanding the ESLint configuration
+```bash
+npm install                 # install the dependencies, including axios
+npm run dev                 # start the frontend
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The page is ready on <http://localhost:5173> when the console shows `ready`.
+
+## Use the Offices page
+
+1. The list of all offices loads when the page opens.
+2. **Add**: type the office name and number, then click **Save**.
+3. **Search**: type a name or a number in the search box, the list filters while you type.
+4. **Delete**: click **Delete** on a row and confirm. The list refreshes.
+5. **Update** is only a button for now, it will be implemented in the next class.
+
+## Project structure
+
+```
+src/
+├── components/
+│   └── Office.jsx     # offices page (list, search, save, delete)
+├── App.jsx            # renders the Office component
+├── index.css          # styles
+└── main.jsx           # entry point
+```
+
+## Stop
+
+Press `Ctrl + C` in the terminal where `npm run dev` is running.
