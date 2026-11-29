@@ -5,23 +5,23 @@ search and delete offices.
 
 ## Requirements
 
-- Node.js 20.19 or newer (`node -v`)
-- npm (`npm -v`)
+- Node.js 20.19 or newer
+- npm
 - The Clinic backend must be running. The API address is the `API` line at the top of
   `src/components/Office.jsx`, it must match the backend port.
 
 ## Run
 
-From the frontend folder (the one that contains `vite.config.js`):
+From the root folder:
 
 ```bash
-npm install                 # install the dependencies, including axios
-npm run dev                 # start the frontend
+npm install     # install the dependencies, including axios
+npm run dev     # start the frontend
 ```
 
-The page is ready on <http://localhost:5173> when the console shows `ready`.
+The page is ready on <http://localhost:5173> when the console shows `ready`
 
-## Use the Offices page
+## How to Use the Offices page
 
 1. The list of all offices loads when the page opens.
 2. **Add**: type the office name and number, then click **Save**.
